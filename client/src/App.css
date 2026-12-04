@@ -1,0 +1,236 @@
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F5F9FF, #E6F0FF, #D8E8FF);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login Container with College Background */
+
+.login-container {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    overflow: hidden;
+}
+
+/* College Photo Background */
+
+.login-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/fatima-college.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.50;
+    z-index: -2;
+}
+
+/* Light White Overlay */
+
+.login-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(245, 249, 255, 0.15);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Login Card */
+
+.login-card {
+    position: relative;
+    z-index: 1;
+    width: 450px;
+    max-width: 100%;
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 45px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Heading */
+
+.login-card h1 {
+    text-align: center;
+    color: #3157B7;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Subtitle */
+
+.subtitle {
+    text-align: center;
+    color: #6B7280;
+    font-size: 16px;
+    margin-top: 8px;
+    margin-bottom: 35px;
+}
+
+/* Toggle Buttons */
+
+.toggle-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.toggle-buttons button {
+    flex: 1;
+    border: none;
+    padding: 13px;
+    border-radius: 50px;
+    background: #EEF4FF;
+    color: #1E40AF;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.toggle-buttons button:hover {
+    background: #DCE9FF;
+}
+
+.toggle-buttons .active {
+    background: #2563EB;
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.30);
+}
+
+/* Inputs */
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #D1D5DB;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: 0.3s;
+    background: #FFFFFF;
+}
+
+input:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* Password */
+
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 50px;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-70%);
+    background: none;
+    border: none;
+    color: #6B7280;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.eye-icon:hover {
+    color: #2563EB;
+}
+
+/* Login Button */
+
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8);
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.30);
+}
+
+/* Disabled Buttons */
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 28px;
+    text-align: center;
+    color: #9CA3AF;
+    font-size: 14px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 500px) {
+    .login-container {
+        padding: 20px;
+    }
+
+    .login-card {
+        width: 100%;
+        padding: 35px 25px;
+    }
+
+    .toggle-buttons {
+        flex-direction: column;
+    }
+
+    .login-card h1 {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+}

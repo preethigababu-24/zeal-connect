@@ -1,0 +1,408 @@
+
+.student-club-details-page {
+  min-height: 100vh;
+  padding: 24px 32px 36px;
+  background: linear-gradient(135deg, #f4f8ff, #f8faff);
+  color: #102f60;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.student-club-details-page * {
+  box-sizing: border-box;
+}
+
+.student-details-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 17px;
+  margin-bottom: 20px;
+  border: none;
+  border-radius: 9px;
+  background: #174987;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.student-details-back-btn:hover {
+  background: #10376a;
+  transform: translateY(-1px);
+}
+
+/* Club banner */
+
+.student-club-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  min-height: 225px;
+  padding: 26px 30px;
+  margin-bottom: 26px;
+  overflow: hidden;
+  border: 1px solid #d4e4ff;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #e3efff, #f1f6ff 60%, #dceaff);
+}
+
+.student-coordinator-photo {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 165px;
+  width: 165px;
+  height: 165px;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #e2e8f0;
+  box-shadow: 0 3px 12px rgba(25, 65, 120, 0.12);
+}
+
+.student-coordinator-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.student-coordinator-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  color: #64748b;
+}
+
+.student-club-banner-info {
+  position: relative;
+  z-index: 1;
+}
+
+.student-club-label {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #cfe3ff;
+  color: #1760c5;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.student-club-banner-info h1 {
+  margin: 12px 0 6px;
+  color: #123f7d;
+  font-size: 29px;
+  line-height: 1.2;
+}
+
+.student-club-banner-info > p {
+  margin: 0;
+  color: #60799e;
+  font-size: 14px;
+}
+
+.student-coordinator-info {
+  margin-top: 19px;
+}
+
+.student-coordinator-info span {
+  color: #55729a;
+  font-size: 12px;
+}
+
+.student-coordinator-info h2 {
+  margin: 4px 0 0;
+  color: #102f60;
+  font-size: 18px;
+}
+
+.student-club-decoration {
+  position: absolute;
+  right: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(45, 103, 190, 0.17);
+  font-family: monospace;
+  font-size: 85px;
+  font-weight: 700;
+}
+
+/* Events and activities layout */
+
+.student-club-content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.student-details-section {
+  min-width: 0;
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid #e4edfb;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 3px 12px rgba(31, 65, 120, 0.045);
+}
+
+.student-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.student-section-icon {
+  display: flex;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.upcoming-icon {
+  background: #e0edff;
+  color: #2770ef;
+}
+
+.past-icon {
+  background: #d9f7eb;
+  color: #20a777;
+}
+
+.photos-icon {
+  background: #eee7ff;
+  color: #8660ef;
+}
+
+.student-section-heading h2 {
+  margin: 0 0 5px;
+  color: #123f7d;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.student-section-heading p {
+  margin: 0;
+  color: #61799d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Upcoming events */
+
+.student-event-list,
+.student-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.student-event-card,
+.student-activity-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 53px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  color: #18365f;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.student-event-card {
+  background: #eff6ff;
+  border: 1px solid #e0edff;
+}
+
+.event-icon {
+  flex-shrink: 0;
+  color: #2871ed;
+  font-size: 19px;
+}
+
+.student-card-arrow {
+  margin-left: auto;
+  color: #2871ed;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.student-activity-card {
+  background: #effbf6;
+  border: 1px solid #e0f7ed;
+}
+
+.activity-icon {
+  display: flex;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #39bd91;
+  color: white;
+  font-size: 13px;
+}
+
+/* Activity photos */
+
+.student-photos-section {
+  margin-top: 0;
+}
+
+.student-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 280px));
+  gap: 18px;
+}
+
+.student-photo-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.student-photo-card img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  background: #edf2f8;
+  transition: transform 0.25s ease;
+}
+
+.student-photo-card:hover img {
+  transform: scale(1.02);
+}
+
+.student-photo-card p {
+  margin: 8px 3px 0;
+  color: #18365f;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Empty, loading and error states */
+
+.student-empty-box {
+  padding: 16px;
+  border: 1px dashed #d8e3f2;
+  border-radius: 9px;
+  background: #f8faff;
+  color: #72839b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.student-club-status {
+  padding: 35px 20px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #fff;
+  color: #31557f;
+  font-size: 14px;
+  text-align: center;
+}
+
+.student-club-status.error {
+  color: #dc2626;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .student-club-details-page {
+    padding: 22px;
+  }
+
+  .student-club-decoration {
+    right: 3%;
+    font-size: 65px;
+  }
+
+  .student-coordinator-photo {
+    flex-basis: 140px;
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 650px) {
+  .student-club-details-page {
+    padding: 16px;
+  }
+
+  .student-club-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+  }
+
+  .student-coordinator-photo {
+    flex-basis: 115px;
+    width: 115px;
+    height: 115px;
+  }
+
+  .student-club-banner-info h1 {
+    font-size: 24px;
+  }
+
+  .student-club-decoration {
+    top: 28px;
+    right: 18px;
+    transform: none;
+    font-size: 43px;
+  }
+
+  .student-club-content-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .student-details-section {
+    padding: 17px;
+  }
+
+  .student-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .student-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .student-photo-card img {
+    height: 130px;
+  }
+}
+
+@media (max-width: 380px) {
+  .student-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-photo-card img {
+    height: 180px;
+  }
+}

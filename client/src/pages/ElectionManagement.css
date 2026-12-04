@@ -1,0 +1,827 @@
+/* =========================================================
+   ELECTION MANAGEMENT PAGE
+========================================================= */
+
+.election-page {
+  padding: 30px;
+  min-height: 100vh;
+  background: #f7f8fc;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.election-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.election-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: -0.3px;
+}
+
+.election-header p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+.status-badge {
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.status-badge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.stopped {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.not-started {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.election-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+
+/* =========================================================
+   COMMON CARD
+========================================================= */
+
+.election-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.election-card h2 {
+  margin: 0 0 20px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+
+/* =========================================================
+   ELECTION DETAILS
+========================================================= */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 12px 14px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  font-size: 14px;
+  color: #1f2937;
+
+  background: #ffffff;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+.form-group input:focus {
+  border-color: #6366f1;
+
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+
+/* =========================================================
+   CANDIDATE SECTION HEADER
+========================================================= */
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 26px;
+}
+
+.section-title h2 {
+  margin: 0;
+}
+
+.section-title span {
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #6b7280;
+
+  background: #f3f4f6;
+
+  padding: 6px 12px;
+
+  border-radius: 15px;
+}
+
+
+/* =========================================================
+   POSITION SECTION
+========================================================= */
+
+.position-section {
+  margin-bottom: 32px;
+}
+
+.position-section:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   POSITION HEADING
+========================================================= */
+
+.position-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.position-heading h3 {
+  margin: 0;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color: #374151;
+}
+
+.position-heading span {
+  font-size: 12px;
+  font-weight: 600;
+
+  color: #6b7280;
+
+  background: #f3f4f6;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+}
+
+
+/* =========================================================
+   CANDIDATE GRID
+========================================================= */
+
+.candidate-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* =========================================================
+   CANDIDATE CARD
+========================================================= */
+
+.candidate-card {
+  position: relative;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  padding: 18px;
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.candidate-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.08);
+
+  border-color: #d1d5db;
+}
+
+
+/* =========================================================
+   CANDIDATE NUMBER
+========================================================= */
+
+.candidate-number {
+  position: absolute;
+
+  top: 10px;
+  left: 10px;
+
+  width: 26px;
+  height: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f3f4f6;
+
+  color: #374151;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   CANDIDATE IMAGE
+========================================================= */
+
+.candidate-image {
+  width: 125px;
+  height: 125px;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  display: block;
+
+  margin: 8px auto 14px;
+
+  border: 3px solid #f1f5f9;
+
+  background: #f8fafc;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.candidate-card:hover .candidate-image {
+  transform: scale(1.03);
+
+  border-color: #e0e7ff;
+}
+
+
+/* =========================================================
+   KAVIYA IMAGE
+========================================================= */
+
+.kaviya-image {
+  object-position: center top;
+}
+
+
+/* =========================================================
+   VISWA IMAGE
+========================================================= */
+
+.viswa-image {
+  object-position: center top;
+}
+
+
+/* =========================================================
+   CANDIDATE INFORMATION
+========================================================= */
+
+.candidate-info {
+  min-height: 72px;
+}
+
+.candidate-info h3 {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #1f2937;
+
+  line-height: 1.4;
+}
+
+.candidate-position {
+  margin: 6px 0 3px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #4f46e5;
+}
+
+.candidate-class {
+  margin: 0;
+
+  font-size: 12px;
+
+  color: #6b7280;
+}
+
+
+/* =========================================================
+   DELETE BUTTON
+========================================================= */
+
+.delete-btn {
+  position: absolute;
+
+  top: 10px;
+  right: 10px;
+
+  width: 28px;
+  height: 28px;
+
+  border: none;
+
+  border-radius: 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  background: #fee2e2;
+
+  color: #dc2626;
+
+  font-size: 12px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+
+  transform: scale(1.05);
+}
+
+
+/* =========================================================
+   ELECTION CONTROLS CARD
+========================================================= */
+
+.election-controls-card {
+  padding: 26px;
+}
+
+
+/* =========================================================
+   CONTROLS HEADER
+========================================================= */
+
+.controls-header {
+  margin-bottom: 22px;
+}
+
+.controls-header h2 {
+  margin: 0 0 6px;
+
+  font-size: 19px;
+  font-weight: 700;
+
+  color: #1f2937;
+}
+
+.controls-header p {
+  margin: 0;
+
+  font-size: 13px;
+
+  color: #6b7280;
+}
+
+
+/* =========================================================
+   CONTROL BUTTON CONTAINER
+========================================================= */
+
+.control-buttons {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+
+/* =========================================================
+   CONTROL BUTTON
+========================================================= */
+
+.control-btn {
+  min-height: 78px;
+
+  border: 1px solid transparent;
+
+  border-radius: 12px;
+
+  padding: 14px 18px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.control-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   CONTROL ICON
+========================================================= */
+
+.control-icon {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 16px;
+}
+
+
+/* =========================================================
+   CONTROL TEXT
+========================================================= */
+
+.control-text {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.control-text strong {
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.control-text small {
+  font-size: 12px;
+
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   START ELECTION
+========================================================= */
+
+.start-btn {
+  background: #f0fdf4;
+
+  border-color: #bbf7d0;
+
+  color: #166534;
+}
+
+.start-btn .control-icon {
+  background: #dcfce7;
+
+  color: #16a34a;
+}
+
+.start-btn:hover:not(:disabled) {
+  background: #ecfdf5;
+}
+
+
+/* =========================================================
+   STOP ELECTION
+========================================================= */
+
+.stop-btn {
+  background: #fff7f7;
+
+  border-color: #fecaca;
+
+  color: #991b1b;
+}
+
+.stop-btn .control-icon {
+  background: #fee2e2;
+
+  color: #dc2626;
+}
+
+.stop-btn:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+
+/* =========================================================
+   PUBLISH RESULTS
+========================================================= */
+
+.publish-btn {
+  background: #f5f3ff;
+
+  border-color: #ddd6fe;
+
+  color: #4338ca;
+}
+
+.publish-btn .control-icon {
+  background: #ede9fe;
+
+  color: #4f46e5;
+}
+
+.publish-btn:hover:not(:disabled) {
+  background: #eef2ff;
+}
+
+
+/* =========================================================
+   DISABLED BUTTONS
+========================================================= */
+
+.control-btn:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   TABLET - 1100px
+========================================================= */
+
+@media (max-width: 1100px) {
+
+  .candidate-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================================
+   TABLET - 900px
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .control-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .candidate-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================================
+   SMALL TABLET - 800px
+========================================================= */
+
+@media (max-width: 800px) {
+
+  .candidate-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .election-page {
+    padding: 20px;
+  }
+
+  .election-card {
+    padding: 20px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE - 500px
+========================================================= */
+
+@media (max-width: 500px) {
+
+  .election-page {
+    padding: 15px;
+  }
+
+
+  .election-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+
+  .election-header h1 {
+    font-size: 24px;
+  }
+
+
+  .candidate-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .candidate-image {
+    width: 115px;
+    height: 115px;
+  }
+
+
+  .candidate-card {
+    padding: 20px;
+  }
+
+
+  .election-controls-card {
+    padding: 20px;
+  }
+
+
+  .control-buttons {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+
+  .control-btn {
+    min-height: 72px;
+  }
+
+
+  .position-heading {
+    align-items: center;
+
+    gap: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+  .election-page {
+    padding: 12px;
+  }
+
+
+  .election-card {
+    padding: 16px;
+  }
+
+
+  .candidate-image {
+    width: 105px;
+    height: 105px;
+  }
+
+
+  .section-title {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+}
+/* DATABASE VOTE COUNTS */
+
+.results-description {
+  margin: 8px 0 18px;
+  color: #666;
+  font-size: 14px;
+}
+
+.candidate-vote-count {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.candidate-vote-count strong {
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.candidate-vote-count strong {
+  color: #16803d;
+}

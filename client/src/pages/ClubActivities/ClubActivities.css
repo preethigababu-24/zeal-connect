@@ -1,0 +1,558 @@
+.admin-club-page {
+  min-height: 100vh;
+  padding: 35px 50px;
+  background: #f5f7fb;
+}
+
+/* HEADER */
+
+.admin-club-header {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.admin-club-header h1 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 32px;
+}
+
+.admin-club-header p {
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.admin-club-back {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #374151;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.admin-club-back:hover {
+  background: #111827;
+}
+
+
+/* CLUB GRID */
+
+.admin-clubs-grid {
+  max-width: 1200px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+
+/* CLUB CARD */
+
+.admin-club-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-club-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+
+/* COORDINATOR IMAGE */
+
+.admin-club-image {
+  width: 100%;
+  height: 210px;
+
+  overflow: hidden;
+
+  background: #eef2f7;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-club-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  background: #eef2f7;
+}
+
+.admin-club-image-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #e5e7eb;
+
+  color: #374151;
+
+  font-weight: 600;
+
+  text-align: center;
+}
+
+
+/* CLUB CONTENT */
+
+.admin-club-content {
+  padding: 22px;
+
+  text-align: center;
+}
+
+.admin-club-content h2 {
+  margin: 0 0 10px;
+
+  color: #1f2937;
+
+  font-size: 21px;
+}
+
+.admin-club-content p {
+  color: #6b7280;
+
+  margin-bottom: 20px;
+}
+
+.admin-club-content strong {
+  color: #374151;
+}
+
+
+/* BUTTONS */
+
+.admin-club-buttons {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+}
+
+.edit-club-btn,
+.manage-club-btn {
+  padding: 9px 15px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+/* EDIT */
+
+.edit-club-btn {
+  background: #f59e0b;
+
+  color: white;
+}
+
+.edit-club-btn:hover {
+  background: #d97706;
+}
+
+
+/* MANAGE ACTIVITIES */
+
+.manage-club-btn {
+  background: #10b981;
+
+  color: white;
+}
+
+.manage-club-btn:hover {
+  background: #059669;
+}
+
+
+/* STATUS */
+
+.admin-club-status {
+  text-align: center;
+
+  padding: 60px;
+
+  color: #6b7280;
+
+  font-size: 16px;
+}
+
+.admin-club-status.error {
+  color: #dc2626;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .admin-clubs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-club-page {
+    padding: 30px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .admin-clubs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-club-page {
+    padding: 25px 15px;
+  }
+
+  .admin-club-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+}
+/* ======================================================
+   EDIT COORDINATOR MODAL
+   ====================================================== */
+
+.club-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.club-edit-modal {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  animation: clubModalOpen 0.2s ease;
+}
+
+@keyframes clubModalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* MODAL HEADER */
+
+.club-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.club-modal-header h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 24px;
+}
+
+.club-modal-header p {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.club-modal-close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 30px;
+}
+
+.club-modal-close:hover {
+  background: #e5e7eb;
+}
+
+/* FORM */
+
+.club-form-group {
+  margin-bottom: 20px;
+}
+
+.club-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.club-form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.club-form-group input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+/* PHOTO PREVIEW */
+
+.edit-photo-preview {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eef2f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+}
+
+.edit-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* IMAGE NOTE */
+
+.club-image-note {
+  padding: 14px;
+  margin-bottom: 22px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.club-image-note p {
+  margin: 0 0 6px;
+}
+
+.club-image-note code {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 12px;
+}
+
+/* MODAL BUTTONS */
+
+.club-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.cancel-edit-btn,
+.save-edit-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-edit-btn {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.cancel-edit-btn:hover {
+  background: #d1d5db;
+}
+
+.save-edit-btn {
+  background: #10b981;
+  color: white;
+}
+
+.save-edit-btn:hover {
+  background: #059669;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .club-edit-modal {
+    padding: 22px;
+  }
+
+  .club-modal-header h2 {
+    font-size: 21px;
+  }
+
+  .club-modal-actions {
+    flex-direction: column;
+  }
+
+  .cancel-edit-btn,
+  .save-edit-btn {
+    width: 100%;
+  }
+}
+/* ======================================================
+   COORDINATOR PHOTO UPLOAD
+   ====================================================== */
+
+.club-form-group input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.club-form-group input[type="file"]:hover {
+  border-color: #10b981;
+}
+
+/* PHOTO PREVIEW */
+
+.edit-photo-preview {
+  width: 160px;
+  height: 160px;
+  margin: 10px auto 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #eef2f7;
+  border: 1px solid #d1d5db;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.edit-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* PHOTO HELP TEXT */
+
+.club-photo-help {
+  text-align: center;
+  margin: 0 0 20px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* MODAL ACTIONS */
+
+.club-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancel-edit-btn,
+.save-edit-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-edit-btn {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.cancel-edit-btn:hover {
+  background: #d1d5db;
+}
+
+.save-edit-btn {
+  background: #10b981;
+  color: white;
+}
+
+.save-edit-btn:hover {
+  background: #059669;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .club-edit-modal {
+    max-width: 100%;
+    padding: 20px;
+  }
+
+  .club-modal-actions {
+    flex-direction: column;
+  }
+
+  .cancel-edit-btn,
+  .save-edit-btn {
+    width: 100%;
+  }
+}

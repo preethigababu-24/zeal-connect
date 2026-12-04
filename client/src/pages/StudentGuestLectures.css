@@ -1,0 +1,268 @@
+
+.student-guest-lectures {
+  min-height: 100vh;
+  background: #f6f8fc;
+  color: #172033;
+  padding: 32px 5%;
+  box-sizing: border-box;
+}
+
+.student-guest-lectures * {
+  box-sizing: border-box;
+}
+
+.guest-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+}
+
+.student-guest-lectures .back-button {
+  border: 1px solid #dce3ed;
+  background: #ffffff;
+  color: #334155;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 22px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.student-guest-lectures .back-button:hover {
+  background: #eef4ff;
+  border-color: #b9cdf8;
+}
+
+.guest-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  color: #172033;
+}
+
+.guest-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.guest-main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.guest-lecture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.student-lecture-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-lecture-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.student-lecture-top {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 22px;
+}
+
+.student-lecture-image-container {
+  width: 88px;
+  height: 96px;
+  flex: 0 0 88px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eef2f7;
+}
+
+.student-lecture-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.student-lecture-heading {
+  min-width: 0;
+}
+
+.lecture-label {
+  display: inline-block;
+  color: #315ccf;
+  background: #edf3ff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  margin-bottom: 9px;
+}
+
+.student-lecture-heading h2 {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.lecture-designation {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lecture-topic {
+  padding: 15px 16px;
+  background: #f7f9fd;
+  border: 1px solid #edf0f6;
+  border-radius: 9px;
+  margin-bottom: 16px;
+}
+
+.lecture-topic > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.lecture-topic h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #243b70;
+  overflow-wrap: anywhere;
+}
+
+.lecture-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.lecture-meta-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lecture-meta-label {
+  color: #7b8799;
+  font-size: 12px;
+}
+
+.lecture-meta-item strong {
+  color: #273449;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.lecture-contact-details {
+  display: grid;
+  gap: 11px;
+  padding-top: 17px;
+}
+
+.lecture-contact-details p {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lecture-contact-details p span {
+  color: #7b8799;
+}
+
+.lecture-contact-details p strong {
+  min-width: 0;
+  color: #334155;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.guest-message {
+  padding: 28px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  color: #64748b;
+}
+
+.guest-message.error {
+  color: #b42318;
+  background: #fff8f7;
+  border-color: #f3d1cd;
+}
+
+@media (max-width: 800px) {
+  .student-guest-lectures {
+    padding: 25px 4%;
+  }
+
+  .guest-lecture-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .student-lecture-card {
+    padding: 16px;
+  }
+
+  .student-lecture-top {
+    gap: 12px;
+  }
+
+  .student-lecture-image-container {
+    width: 72px;
+    height: 82px;
+    flex-basis: 72px;
+  }
+
+  .student-lecture-heading h2 {
+    font-size: 16px;
+  }
+
+  .lecture-meta {
+    gap: 7px;
+  }
+
+  .lecture-meta-item strong {
+    font-size: 12px;
+  }
+
+  .lecture-contact-details p {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+}

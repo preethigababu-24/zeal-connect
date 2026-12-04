@@ -1,0 +1,32 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+uploads/
+client/src/assets/*.jpg
+client/src/assets/*.jpeg
+client/src/assets/*.png
+server/migration-backup-*/
+
+# Private student data
+server/seedStudents.js
+
+# Local maintenance scripts containing real data or database operations
+server/resetAdminPassword.js
+server/seedCandidates.js
+server/seedClubs.js
+server/mergeElectionCandidates.js
+server/mergeElectionSafely.js
+server/checkElectionVotes.js
+server/inspectElectionVotes.js
+
+# Local maintenance scripts containing real data or database operations
+server/resetAdminPassword.js
+server/seedCandidates.js
+server/seedClubs.js
+server/mergeElectionCandidates.js
+server/mergeElectionSafely.js
+server/checkElectionVotes.js
+server/inspectElectionVotes.js
