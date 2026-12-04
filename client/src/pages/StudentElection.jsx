@@ -4,32 +4,8 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "../App.css";
 
-// II MCA candidate images
-import harithra from "../assets/harithra.jpg";
-import heena from "../assets/heena.jpg";
-import janani from "../assets/janani.jpg";
-import jey from "../assets/jey.jpg";
-import kasifa from "../assets/kasifa.jpg";
-import kaviya from "../assets/kaviya.jpg";
-import nivetha from "../assets/nivetha.jpg";
-import shivani from "../assets/shivani.jpg";
-import sorna from "../assets/sorna.jpg";
-import viswa from "../assets/viswa.jpg";
-
-// I MCA candidate images
-import S_Nivetha from "../assets/S_Nivetha.jpg";
-import M_Hajira from "../assets/M_Hajira.jpg";
-import M_Aafrin from "../assets/M_Aafrin.jpg";
-import K_Harini_Krishna from "../assets/K_Harini_Krishna.jpg";
-import A_Asiya_Parvin from "../assets/A_Asiya_Parvin.jpg";
-import M_Raghavi from "../assets/M_Raghavi.jpg";
-import V_Vinothini from "../assets/V_Vinothini.jpg";
-import A_Aswini from "../assets/A_Aswini.jpg";
-import B_Kannika_Parameswari from "../assets/B_Kannika_Parameswari.jpg";
-import C_Ancika_Sharon from "../assets/C_Ancika_Sharon.jpg";
-import R_Janani from "../assets/R_Janani.jpg";
-
-const API_URL = "http://localhost:5000/api/elections";
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api/elections";
 
 const positions = [
   { name: "President", field: "president", year: "II MCA" },
@@ -51,51 +27,6 @@ function normalize(value) {
 function getCandidateId(candidate) {
   return candidate?._id || candidate?.id || "";
 }
-
-// Candidate image mapping
-const candidateImages = {
-  "s nivetha": S_Nivetha,
-  "m hajira": M_Hajira,
-  "m aafrin": M_Aafrin,
-  "k harini krishna": K_Harini_Krishna,
-  "a asiya parvin": A_Asiya_Parvin,
-  "m raghavi": M_Raghavi,
-  "v vinothini": V_Vinothini,
-  "a aswini": A_Aswini,
-  "b kannika parameswari": B_Kannika_Parameswari,
-  "c ancika sharon": C_Ancika_Sharon,
-  "r janani": R_Janani,
-
-  harithra: harithra,
-  "s harithra shri": harithra,
-  "j heena ali": heena,
-  heena: heena,
-  janani: janani,
-  "s janani": janani,
-  jey: jey,
-  "j jeyasri": jey,
-  "p jeyasri": jey,
-  kasifa: kasifa,
-  "a kashifa farzana": kasifa,
-  "kashifa farzana": kasifa,
-  kaviya: kaviya,
-  "r kaviya": kaviya,
-  nivetha: nivetha,
-  "j nivetha": nivetha,
-  shivani: shivani,
-  "r bhala shivani": shivani,
-  sorna: sorna,
-  "s sorna akshaya": sorna,
-  viswa: viswa,
-  "k viswa dharshana": viswa,
-};
-
-const normalizedCandidateImages = Object.fromEntries(
-  Object.entries(candidateImages).map(([name, image]) => [
-    normalize(name),
-    image,
-  ])
-);
 
 function StudentElection() {
   const navigate = useNavigate();
@@ -501,9 +432,6 @@ function StudentElection() {
                           String(selectedCandidates[position.name] || "") ===
                           String(candidateId);
 
-                        const image =
-                          normalizedCandidateImages[normalize(candidate.name)];
-
                         return (
                           <button
                             type="button"
@@ -518,25 +446,25 @@ function StudentElection() {
                             aria-pressed={selected}
                           >
                             <div className="candidate-image-wrapper">
-                              {image ? (
-                                <img
-                                  src={image}
-                                  alt={candidate.name}
-                                  className="candidate-image"
-                                  onError={(event) => {
-                                    console.error(
-                                      "Candidate image failed to load:",
-                                      candidate.name
-                                    );
-                                    event.currentTarget.style.display = "none";
-                                  }}
-                                />
-                              ) : (
-                                <div className="candidate-image">
-                                  No image
-                                </div>
-                              )}
-
+                              <div
+                                className="candidate-image candidate-avatar"
+                                aria-label="Default candidate avatar"
+                              >
+                                <svg
+                                  viewBox="0 0 24 24"
+                                  width="64"
+                                  height="64"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.5"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  aria-hidden="true"
+                                >
+                                  <circle cx="12" cy="8" r="4" />
+                                  <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                                </svg>
+                              </div>
                               <span className="selection-indicator">✓</span>
                             </div>
 
