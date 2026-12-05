@@ -1,18 +1,13 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-import heena from "../../assets/heena.jpg";
-import harini from "../../assets/rj-harini.jpg";
-import harithra from "../../assets/harithra.jpg";
-import nivetha from "../../assets/nivetha.jpg";
-import vishali from "../../assets/viswa.jpg";
-import dhivana from "../../assets/dhivana.jpg";
-import indhuPriya from "../../assets/indhu-priya.jpg";
-
 import "./ClubActivities.css";
 
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:5000"
+    : "https://zeal-connect-api.onrender.com");
 
 function ClubActivities() {
   const navigate = useNavigate();
@@ -21,36 +16,21 @@ function ClubActivities() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
 
-  // EDIT COORDINATOR FORM
+  // Edit coordinator form
   const [showEditForm, setShowEditForm] = useState(false);
   const [selectedClub, setSelectedClub] = useState(null);
   const [coordinatorName, setCoordinatorName] = useState("");
   const [selectedImage, setSelectedImage] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
 
-  // DEFAULT COORDINATOR PHOTOS
-  const coordinatorPhotos = {
-    "Coding Club": heena,
-    "Quiz Club": harini,
-    "Web Designing": harithra,
-    "Dance and Music": nivetha,
-    "Fine Arts": vishali,
-    "Personality Grooming": dhivana,
-    "Fun Games": indhuPriya,
-  };
-
-  // FETCH CLUBS
+  // Fetch clubs
   const fetchClubs = async () => {
     try {
       setLoading(true);
       setMessage("");
 
-      const response = await fetch(
-        `${API_BASE_URL}/api/clubs`
-      );
-
-      const contentType =
-        response.headers.get("content-type") || "";
+      const response = await fetch(`${API_BASE_URL}/api/clubs`);
+      const contentType = response.headers.get("content-type") || "";
 
       if (!contentType.includes("application/json")) {
         throw new Error("Server returned an invalid response.");
@@ -75,35 +55,23 @@ function ClubActivities() {
     }
   };
 
-  // LOAD CLUBS
   useEffect(() => {
     fetchClubs();
   }, []);
 
-  // EDIT COORDINATOR
+  // Edit coordinator
   const handleEdit = (club) => {
     setSelectedClub(club);
     setCoordinatorName(club.coordinator || "");
     setSelectedImage(null);
 
-    if (
-      club.coordinatorImage &&
-      club.coordinatorImage.startsWith("/uploads/")
-    ) {
-      setImagePreview(
-        `${API_BASE_URL}${club.coordinatorImage}`
-      );
-    } else {
-      setImagePreview(
-        coordinatorPhotos[club.name] || ""
-      );
-    }
-
+    // Do not display previously saved photos in the edit form
+    setImagePreview("");
     setShowEditForm(true);
     setMessage("");
   };
 
-  // CLOSE EDIT FORM
+  // Close edit form
   const handleCloseEdit = () => {
     setShowEditForm(false);
     setSelectedClub(null);
@@ -112,7 +80,7 @@ function ClubActivities() {
     setImagePreview("");
   };
 
-  // SELECT COORDINATOR PHOTO
+  // Optional coordinator photo upload
   const handleImageChange = (e) => {
     const file = e.target.files?.[0];
 
@@ -140,7 +108,7 @@ function ClubActivities() {
     setImagePreview(URL.createObjectURL(file));
   };
 
-  // SAVE COORDINATOR
+  // Save coordinator
   const handleSaveCoordinator = async (e) => {
     e.preventDefault();
 
@@ -153,7 +121,6 @@ function ClubActivities() {
 
     try {
       const formData = new FormData();
-
       formData.append("coordinator", coordinatorName.trim());
 
       if (selectedImage) {
@@ -179,9 +146,7 @@ function ClubActivities() {
       if (data.club) {
         setClubs((previousClubs) =>
           previousClubs.map((club) =>
-            club._id === selectedClub._id
-              ? data.club
-              : club
+            club._id === selectedClub._id ? data.club : club
           )
         );
       } else {
@@ -192,22 +157,18 @@ function ClubActivities() {
       handleCloseEdit();
     } catch (error) {
       console.error("Update Coordinator Error:", error);
-
-      alert(
-        error.message || "Unable to update coordinator."
-      );
+      alert(error.message || "Unable to update coordinator.");
     }
   };
 
-  // OPEN MANAGE ACTIVITIES
+  // Open manage activities
   const handleManageActivities = (clubId) => {
     navigate(`/club-activities/${clubId}`);
   };
 
-  // PAGE
   return (
     <div className="admin-club-page">
-      {/* HEADER */}
+      {/* Header */}
       <div className="admin-club-header">
         <button
           type="button"
@@ -226,108 +187,84 @@ function ClubActivities() {
         </div>
       </div>
 
-      {/* LOADING */}
+      {/* Loading */}
       {loading && (
         <div className="admin-club-status">
           Loading clubs...
         </div>
       )}
 
-      {/* ERROR */}
+      {/* Error */}
       {message && !loading && (
         <div className="admin-club-status error" role="alert">
           {message}
-
           <button type="button" onClick={fetchClubs}>
             Try Again
           </button>
         </div>
       )}
 
-      {/* CLUB CARDS */}
+      {/* Club cards — no photos displayed */}
       {!loading && !message && clubs.length > 0 && (
         <div className="admin-clubs-grid">
-          {clubs.map((club) => {
-            let coordinatorImage = "";
-
-            if (
-              club.coordinatorImage &&
-              club.coordinatorImage.startsWith("/uploads/")
-            ) {
-              coordinatorImage =
-                `${API_BASE_URL}${club.coordinatorImage}`;
-            } else {
-              coordinatorImage =
-                coordinatorPhotos[club.name] || "";
-            }
-
-            return (
-              <div className="admin-club-card" key={club._id}>
-                {/* COORDINATOR IMAGE */}
-                <div className="admin-club-image">
-                  {coordinatorImage ? (
-                    <img
-                      src={coordinatorImage}
-                      alt={club.coordinator || club.name}
-                    />
-                  ) : (
-                    <div className="admin-club-image-placeholder">
-                      {club.name}
-                    </div>
-                  )}
-                </div>
-
-                {/* CLUB CONTENT */}
-                <div className="admin-club-content">
-                  <h2>{club.name}</h2>
-
-                  <p>
-                    Coordinator:
-                    <strong>
-                      {" "}
-                      {club.coordinator || "Not assigned"}
-                    </strong>
-                  </p>
-
-                  {/* BUTTONS */}
-                  <div className="admin-club-buttons">
-                    <button
-                      type="button"
-                      className="edit-club-btn"
-                      onClick={() => handleEdit(club)}
-                    >
-                      Edit
-                    </button>
-
-                    <button
-                      type="button"
-                      className="manage-club-btn"
-                      onClick={() =>
-                        handleManageActivities(club._id)
-                      }
-                    >
-                      Manage Activities
-                    </button>
-                  </div>
+          {clubs.map((club) => (
+            <div className="admin-club-card" key={club._id}>
+              {/* Neutral club placeholder */}
+              <div className="admin-club-image">
+                <div className="admin-club-image-placeholder">
+                  {club.name}
                 </div>
               </div>
-            );
-          })}
+
+              {/* Club content */}
+              <div className="admin-club-content">
+                <h2>{club.name}</h2>
+
+                <p>
+                  Coordinator:
+                  <strong>
+                    {" "}
+                    {club.coordinator || "Not assigned"}
+                  </strong>
+                </p>
+
+                <div className="admin-club-buttons">
+                  <button
+                    type="button"
+                    className="edit-club-btn"
+                    onClick={() => handleEdit(club)}
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    className="manage-club-btn"
+                    onClick={() =>
+                      handleManageActivities(club._id)
+                    }
+                  >
+                    Manage Activities
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
-      {/* NO CLUBS */}
+      {/* No clubs */}
       {!loading && !message && clubs.length === 0 && (
         <div className="admin-club-status">
           No clubs available.
         </div>
       )}
 
-      {/* EDIT COORDINATOR MODAL */}
+      {/* Edit coordinator modal */}
       {showEditForm && selectedClub && (
         <div className="club-modal-overlay">
           <div className="club-edit-modal">
-            {/* MODAL HEADER */}
+            {/* Modal header */}
             <div className="club-modal-header">
               <div>
                 <h2>Change Coordinator</h2>
@@ -343,7 +280,7 @@ function ClubActivities() {
               </button>
             </div>
 
-            {/* EDIT FORM */}
+            {/* Edit form */}
             <form onSubmit={handleSaveCoordinator}>
               <div className="club-form-group">
                 <label htmlFor="coordinatorName">
@@ -362,10 +299,10 @@ function ClubActivities() {
                 />
               </div>
 
-              {/* COORDINATOR PHOTO */}
+              {/* Optional coordinator photo upload */}
               <div className="club-form-group">
                 <label htmlFor="coordinatorImage">
-                  Coordinator / Head Photo
+                  Coordinator / Head Photo (Optional)
                 </label>
 
                 <input
@@ -376,12 +313,12 @@ function ClubActivities() {
                 />
               </div>
 
-              {/* PHOTO PREVIEW */}
+              {/* Preview only for a newly selected image */}
               <div className="edit-photo-preview">
                 {imagePreview ? (
                   <img
                     src={imagePreview}
-                    alt="Coordinator Preview"
+                    alt="Selected coordinator preview"
                   />
                 ) : (
                   <span>No photo selected</span>
@@ -389,10 +326,10 @@ function ClubActivities() {
               </div>
 
               <p className="club-photo-help">
-                JPG, JPEG, PNG or WEBP · Maximum 5 MB
+                Optional: JPG, JPEG, PNG or WEBP · Maximum 5 MB
               </p>
 
-              {/* MODAL BUTTONS */}
+              {/* Modal buttons */}
               <div className="club-modal-actions">
                 <button
                   type="button"

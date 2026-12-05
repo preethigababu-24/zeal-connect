@@ -15,38 +15,11 @@ import "./ElectionManagement.css";
 // ========================================
 
 const ELECTION_ID = "6ac274985533d47f625ffadc";
-const API_BASE_URL = "http://localhost:5000/api/elections";
-
-// ========================================
-// II MCA CANDIDATE IMAGES
-// ========================================
-
-import harithra from "../assets/harithra.jpg";
-import heena from "../assets/heena.jpg";
-import janani from "../assets/janani.jpg";
-import jey from "../assets/jey.jpg";
-import kasifa from "../assets/kasifa.jpg";
-import kaviya from "../assets/kaviya.jpg";
-import nivetha from "../assets/nivetha.jpg";
-import shivani from "../assets/shivani.jpg";
-import sorna from "../assets/sorna.jpg";
-import viswa from "../assets/viswa.jpg";
-
-// ========================================
-// I MCA CANDIDATE IMAGES
-// ========================================
-
-import iNivetha from "../assets/S_Nivetha.jpg";
-import iHajira from "../assets/M_Hajira.jpg";
-import iAafrin from "../assets/M_Aafrin.jpg";
-import iHarini from "../assets/K_Harini_Krishna.jpg";
-import iAsiya from "../assets/A_Asiya_Parvin.jpg";
-import iRaghavi from "../assets/M_Raghavi.jpg";
-import iVinothini from "../assets/V_Vinothini.jpg";
-import iAswini from "../assets/A_Aswini.jpg";
-import iKannika from "../assets/B_Kannika_Parameswari.jpg";
-import iAncika from "../assets/C_Ancika_Sharon.jpg";
-import iJanani from "../assets/R_Janani.jpg";
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:5000/api/elections"
+    : "https://zeal-connect-api.onrender.com/api/elections");
 
 function ElectionManagement() {
   // ========================================
@@ -70,29 +43,24 @@ function ElectionManagement() {
       name: "S. Harithra Shri",
       position: "President",
       className: "II MCA",
-      image: harithra,
     },
     {
       id: 2,
       name: "P. Jeyasri",
       position: "President",
       className: "II MCA",
-      image: jey,
     },
     {
       id: 3,
       name: "R. Bhala Shivani",
       position: "President",
       className: "II MCA",
-      image: shivani,
     },
     {
       id: 4,
       name: "K. Viswa Dharshana",
       position: "President",
       className: "II MCA",
-      image: viswa,
-      imageClass: "viswa-image",
     },
 
     // II MCA — SECRETARY
@@ -101,22 +69,18 @@ function ElectionManagement() {
       name: "J. Heena Ali",
       position: "Secretary",
       className: "II MCA",
-      image: heena,
     },
     {
       id: 6,
       name: "S. Janani",
       position: "Secretary",
       className: "II MCA",
-      image: janani,
     },
     {
       id: 7,
       name: "R. Kaviya",
       position: "Secretary",
       className: "II MCA",
-      image: kaviya,
-      imageClass: "kaviya-image",
     },
 
     // II MCA — TREASURER
@@ -125,21 +89,18 @@ function ElectionManagement() {
       name: "A. Kashifa Farzana",
       position: "Treasurer",
       className: "II MCA",
-      image: kasifa,
     },
     {
       id: 9,
       name: "S. Sorna Akshaya",
       position: "Treasurer",
       className: "II MCA",
-      image: sorna,
     },
     {
       id: 10,
       name: "J. Nivetha",
       position: "Treasurer",
       className: "II MCA",
-      image: nivetha,
     },
 
     // I MCA — VICE PRESIDENT
@@ -148,21 +109,18 @@ function ElectionManagement() {
       name: "S. Nivetha",
       position: "Vice President",
       className: "I MCA",
-      image: iNivetha,
     },
     {
       id: 12,
       name: "M. Hajira",
       position: "Vice President",
       className: "I MCA",
-      image: iHajira,
     },
     {
       id: 13,
       name: "M. Aafrin",
       position: "Vice President",
       className: "I MCA",
-      image: iAafrin,
     },
 
     // I MCA — JOINT SECRETARY
@@ -171,28 +129,24 @@ function ElectionManagement() {
       name: "K. Harini Krishna",
       position: "Joint Secretary",
       className: "I MCA",
-      image: iHarini,
     },
     {
       id: 15,
       name: "A. Asiya Parvin",
       position: "Joint Secretary",
       className: "I MCA",
-      image: iAsiya,
     },
     {
       id: 16,
       name: "M. Raghavi",
       position: "Joint Secretary",
       className: "I MCA",
-      image: iRaghavi,
     },
     {
       id: 17,
       name: "V. Vinothini",
       position: "Joint Secretary",
       className: "I MCA",
-      image: iVinothini,
     },
 
     // I MCA — JOINT TREASURER
@@ -201,28 +155,24 @@ function ElectionManagement() {
       name: "A. Aswini",
       position: "Joint Treasurer",
       className: "I MCA",
-      image: iAswini,
     },
     {
       id: 19,
       name: "B. Kannika Parameswari",
       position: "Joint Treasurer",
       className: "I MCA",
-      image: iKannika,
     },
     {
       id: 20,
       name: "C. Ancika Sharon",
       position: "Joint Treasurer",
       className: "I MCA",
-      image: iAncika,
     },
     {
       id: 21,
       name: "R. Janani",
       position: "Joint Treasurer",
       className: "I MCA",
-      image: iJanani,
     },
   ]);
 
@@ -372,19 +322,25 @@ function ElectionManagement() {
     <div className="candidate-card">
       <div className="candidate-number">{index + 1}</div>
 
-      {candidate.image ? (
-        <img
-          src={candidate.image}
-          alt={candidate.name}
-          className={`candidate-image ${
-            candidate.imageClass || ""
-          }`}
-        />
-      ) : (
-        <div className="candidate-image candidate-placeholder">
-          <span>No Photo</span>
-        </div>
-      )}
+      <div
+        className="candidate-image candidate-placeholder"
+        aria-label="Candidate avatar placeholder"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="64"
+          height="64"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+        </svg>
+      </div>
 
       <div className="candidate-info">
         <h3>{candidate.name}</h3>
@@ -452,16 +408,6 @@ function ElectionManagement() {
         <div className="candidate-grid">
           {positionCandidates.length > 0 ? (
             positionCandidates.map((candidate, index) => {
-              // Match database candidates with imported local photos.
-              const localPhoto = candidates.find(
-                (item) =>
-                  item.name.trim().toLowerCase() ===
-                    candidate.name.trim().toLowerCase() &&
-                  item.position === candidate.position
-              );
-
-              const photo = localPhoto?.image;
-
               return (
                 <div
                   className="candidate-card"
@@ -471,19 +417,25 @@ function ElectionManagement() {
                     {index + 1}
                   </div>
 
-                  {photo ? (
-                    <img
-                      src={photo}
-                      alt={candidate.name}
-                      className={`candidate-image ${
-                        localPhoto?.imageClass || ""
-                      }`}
-                    />
-                  ) : (
-                    <div className="candidate-image candidate-placeholder">
-                      <span>No Photo</span>
-                    </div>
-                  )}
+                  <div
+                    className="candidate-image candidate-placeholder"
+                    aria-label="Candidate avatar placeholder"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="64"
+                      height="64"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                    </svg>
+                  </div>
 
                   <div className="candidate-info">
                     <h3>{candidate.name}</h3>
