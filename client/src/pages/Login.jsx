@@ -5,6 +5,12 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../App.css";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:5000"
+    : "https://zeal-connect-api.onrender.com");
+
 function Login() {
   const navigate = useNavigate();
 
@@ -44,7 +50,7 @@ function Login() {
       });
 
       const response = await axios.post(
-        "http://localhost:5000/api/users/login",
+        `${API_BASE_URL}/api/users/login`,
         loginData
       );
 
@@ -82,12 +88,11 @@ function Login() {
       if (error.response) {
         alert(
           error.response.data?.message ||
-          "Login failed. Please check your credentials."
+            "Login failed. Please check your credentials."
         );
       } else if (error.request) {
         alert(
-          "Unable to connect to the backend server.\n\n" +
-          "Please check whether the backend is running on port 5000."
+          "Unable to connect to the backend server. Please check your internet connection and the Render backend status."
         );
       } else {
         alert(error.message || "Login failed.");
@@ -134,7 +139,7 @@ function Login() {
             onClick={handleAdminToggle}
             disabled={loading}
           >
-            👨‍🏫 Admin
+            👨‍💼 Admin
           </button>
         </div>
 
@@ -164,9 +169,13 @@ function Login() {
           <button
             type="button"
             className="eye-icon"
-            onClick={() => setShowPassword((previous) => !previous)}
+            onClick={() =>
+              setShowPassword((previous) => !previous)
+            }
             disabled={loading}
-            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-label={
+              showPassword ? "Hide password" : "Show password"
+            }
           >
             {showPassword ? <FaEyeSlash /> : <FaEye />}
           </button>
