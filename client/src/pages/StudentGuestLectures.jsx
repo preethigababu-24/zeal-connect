@@ -3,8 +3,12 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./StudentGuestLectures.css";
 
-const API_URL = "http://localhost:5000/api/guest-lectures";
-const SERVER_URL = "http://localhost:5000";
+const SERVER_URL = (
+  import.meta.env.VITE_API_URL?.replace(/\/+$/, "") ||
+  "https://zeal-connect-api.onrender.com"
+).replace(/\/+$/, "");
+
+const API_URL = `${SERVER_URL}/api/guest-lectures`;
 
 function StudentGuestLectures() {
   const navigate = useNavigate();
@@ -131,7 +135,11 @@ function StudentGuestLectures() {
                   {lecture.image && (
                     <div className="student-lecture-image-container">
                       <img
-                        src={`${SERVER_URL}${lecture.image}`}
+                        src={
+                          lecture.image.startsWith("http")
+                            ? lecture.image
+                            : `${SERVER_URL}${lecture.image.startsWith("/") ? "" : "/"}${lecture.image}`
+                        }
                         alt={lecture.resourcePerson || "Guest speaker"}
                         className="student-lecture-image"
                         onError={(event) => {

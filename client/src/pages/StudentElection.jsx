@@ -4,8 +4,10 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "../App.css";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api/elections";
+const API_URL = (
+  import.meta.env.VITE_API_URL ||
+  "https://zeal-connect-api.onrender.com/api/elections"
+).replace(/\/+$/, "");
 
 const positions = [
   { name: "President", field: "president", year: "II MCA" },
@@ -103,6 +105,7 @@ function StudentElection() {
       try {
         const response = await axios.get(`${API_URL}/active`, {
           params: { registerNumber },
+          timeout: 20000,
         });
 
         if (cancelled) return;
@@ -128,7 +131,7 @@ function StudentElection() {
 
         setMessage(
           error.response?.data?.message ||
-            "Unable to load the active election."
+            "Unable to load the active election. Please try again."
         );
         setMessageType("error");
       } finally {
@@ -204,6 +207,7 @@ function StudentElection() {
     try {
       const response = await axios.get(`${API_URL}/active`, {
         params: { registerNumber },
+        timeout: 20000,
       });
 
       const election = response.data?.election;
@@ -245,7 +249,7 @@ function StudentElection() {
         voteData,
         {
           headers: { "Content-Type": "application/json" },
-          timeout: 15000,
+          timeout: 20000,
         }
       );
 
