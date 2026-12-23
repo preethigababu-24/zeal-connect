@@ -4,6 +4,28 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "../App.css";
 
+import A_Asiya_Parvin from "../assets/A_Asiya_Parvin.jpg";
+import A_Aswini from "../assets/A_Aswini.jpg";
+import B_Kannika_Parameswari from "../assets/B_Kannika_Parameswari.jpg";
+import C_Ancika_Sharon from "../assets/C_Ancika_Sharon.jpg";
+import harithra from "../assets/harithra.jpg";
+import heena from "../assets/heena.jpg";
+import janani from "../assets/janani.jpg";
+import jey from "../assets/jey.jpg";
+import kasifa from "../assets/kasifa.jpg";
+import kaviya from "../assets/kaviya.jpg";
+import K_Harini_Krishna from "../assets/K_Harini_Krishna.jpg";
+import M_Aafrin from "../assets/M_Aafrin.jpg";
+import M_Hajira from "../assets/M_Hajira.jpg";
+import M_Raghavi from "../assets/M_Raghavi.jpg";
+import nivetha from "../assets/nivetha.jpg";
+import R_Janani from "../assets/R_Janani.jpg";
+import S_Nivetha from "../assets/S_Nivetha.jpg";
+import shivani from "../assets/shivani.jpg";
+import sorna from "../assets/sorna.jpg";
+import V_Vinothini from "../assets/V_Vinothini.jpg";
+import viswa from "../assets/viswa.jpg";
+
 const API_URL = (
   import.meta.env.VITE_API_URL ||
   "https://zeal-connect-api.onrender.com/api/elections"
@@ -25,6 +47,30 @@ function normalize(value) {
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
 }
+
+const candidatePhotos = {
+  [normalize("S. Harithra Shri")]: harithra,
+  [normalize("P. Jeyasri")]: jey,
+  [normalize("R. Bhala Shivani")]: shivani,
+  [normalize("K. Viswa Dharshana")]: viswa,
+  [normalize("J. Heena Ali")]: heena,
+  [normalize("S. Janani")]: janani,
+  [normalize("R. Kaviya")]: kaviya,
+  [normalize("A. Kashifa Farzana")]: kasifa,
+  [normalize("S. Sorna Akshaya")]: sorna,
+  [normalize("J. Nivetha")]: nivetha,
+  [normalize("S. Nivetha")]: S_Nivetha,
+  [normalize("M. Hajira")]: M_Hajira,
+  [normalize("M. Aafrin")]: M_Aafrin,
+  [normalize("K. Harini Krishna")]: K_Harini_Krishna,
+  [normalize("A. Asiya Parvin")]: A_Asiya_Parvin,
+  [normalize("M. Raghavi")]: M_Raghavi,
+  [normalize("V. Vinothini")]: V_Vinothini,
+  [normalize("A. Aswini")]: A_Aswini,
+  [normalize("B. Kannika Parameswari")]: B_Kannika_Parameswari,
+  [normalize("C. Ancika Sharon")]: C_Ancika_Sharon,
+  [normalize("R. Janani")]: R_Janani,
+};
 
 function getCandidateId(candidate) {
   return candidate?._id || candidate?.id || "";
@@ -245,14 +291,10 @@ function StudentElection() {
         voteData[position.field] = getCandidateId(candidate);
       }
 
-      const voteResponse = await axios.post(
-        `${API_URL}/vote`,
-        voteData,
-        {
-          headers: { "Content-Type": "application/json" },
-          timeout: 20000,
-        }
-      );
+      const voteResponse = await axios.post(`${API_URL}/vote`, voteData, {
+        headers: { "Content-Type": "application/json" },
+        timeout: 20000,
+      });
 
       setShowConfirmation(false);
       setVoteSubmitted(true);
@@ -440,10 +482,10 @@ function StudentElection() {
                     <div className="candidate-grid">
                       {position.candidates.map((candidate) => {
                         const candidateId = getCandidateId(candidate);
-
                         const selected =
                           String(selectedCandidates[position.name] || "") ===
                           String(candidateId);
+                        const photo = candidatePhotos[normalize(candidate.name)];
 
                         return (
                           <button
@@ -459,25 +501,33 @@ function StudentElection() {
                             aria-pressed={selected}
                           >
                             <div className="candidate-image-wrapper">
-                              <div
-                                className="candidate-image candidate-avatar"
-                                aria-label="Default candidate avatar"
-                              >
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  width="64"
-                                  height="64"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeWidth="1.5"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  aria-hidden="true"
+                              {photo ? (
+                                <img
+                                  src={photo}
+                                  alt={candidate.name}
+                                  className="candidate-image candidate-photo"
+                                />
+                              ) : (
+                                <div
+                                  className="candidate-image candidate-avatar"
+                                  aria-label="Default candidate avatar"
                                 >
-                                  <circle cx="12" cy="8" r="4" />
-                                  <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-                                </svg>
-                              </div>
+                                  <svg
+                                    viewBox="0 0 24 24"
+                                    width="64"
+                                    height="64"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.5"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                  >
+                                    <circle cx="12" cy="8" r="4" />
+                                    <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                                  </svg>
+                                </div>
+                              )}
 
                               <span className="selection-indicator">✓</span>
                             </div>
