@@ -2,9 +2,27 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
+import heenaImage from "../../assets/heena.jpg";
+import rjHariniImage from "../../assets/rj-harini.jpg";
+import harithraImage from "../../assets/harithra.jpg";
+import nivethaImage from "../../assets/nivetha.jpg";
+import viswaImage from "../../assets/viswa.jpg";
+import dhivanaImage from "../../assets/dhivana.jpg";
+import indhuPriyaImage from "../../assets/indhu-priya.jpg";
+
 import "./StudentClubDetails.css";
 
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://zeal-connect-api.onrender.com";
+
+const coordinatorImages = {
+  "heena.jpg": heenaImage,
+  "rj-harini.jpg": rjHariniImage,
+  "harithra.jpg": harithraImage,
+  "nivetha.jpg": nivethaImage,
+  "viswa.jpg": viswaImage,
+  "dhivana.jpg": dhivanaImage,
+  "indhu-priya.jpg": indhuPriyaImage,
+};
 
 function StudentClubDetails() {
   const navigate = useNavigate();
@@ -24,11 +42,11 @@ function StudentClubDetails() {
         `${API_BASE_URL}/api/clubs`
       );
 
-      const clubs = await clubResponse.json();
-
       if (!clubResponse.ok) {
         throw new Error("Unable to fetch club details.");
       }
+
+      const clubs = await clubResponse.json();
 
       const selectedClub = clubs.find(
         (item) => item._id === clubId
@@ -44,15 +62,16 @@ function StudentClubDetails() {
         `${API_BASE_URL}/api/club-activities/${clubId}`
       );
 
-      const activityData = await activityResponse.json();
-
       if (!activityResponse.ok) {
+        const activityData = await activityResponse.json();
+
         throw new Error(
           activityData.message ||
             "Unable to fetch club activities."
         );
       }
 
+      const activityData = await activityResponse.json();
       setActivities(activityData);
     } catch (error) {
       console.error("Student Club Details Error:", error);
@@ -98,6 +117,12 @@ function StudentClubDetails() {
     );
   }
 
+  const coordinatorImage = club?.coordinatorImage
+    ? coordinatorImages[
+        club.coordinatorImage.split("/").pop()
+      ]
+    : null;
+
   return (
     <div className="student-club-details-page">
       <button
@@ -112,10 +137,22 @@ function StudentClubDetails() {
       {/* Club Banner */}
       <section className="student-club-banner">
         <div className="student-coordinator-photo">
-          {club?.coordinatorImage &&
-          club.coordinatorImage.startsWith("/uploads/") ? (
+          {club?.coordinatorImage?.startsWith("/uploads/") ? (
             <img
               src={`${API_BASE_URL}${club.coordinatorImage}`}
+              alt={club.coordinator || club.name}
+              onError={(event) => {
+                if (coordinatorImage) {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = coordinatorImage;
+                } else {
+                  event.currentTarget.style.display = "none";
+                }
+              }}
+            />
+          ) : coordinatorImage ? (
+            <img
+              src={coordinatorImage}
               alt={club.coordinator || club.name}
             />
           ) : (
