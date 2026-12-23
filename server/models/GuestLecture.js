@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const guestLectureSchema = new mongoose.Schema(
@@ -60,6 +61,16 @@ const guestLectureSchema = new mongoose.Schema(
     image: {
       type: String,
       default: "",
+    },
+
+    participants: {
+      type: [
+        {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "User",
+        },
+      ],
+      default: [],
     },
   },
   {
