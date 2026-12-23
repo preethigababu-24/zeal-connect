@@ -167,6 +167,7 @@ function StudentElection() {
       ...previous,
       [position]: candidateId,
     }));
+
     setMessage("");
     setMessageType("");
   };
@@ -270,6 +271,7 @@ function StudentElection() {
           error.message ||
           "Unable to submit your vote."
       );
+
       setMessageType("error");
       setShowConfirmation(false);
     } finally {
@@ -301,7 +303,9 @@ function StudentElection() {
   if (loadingStudent || loadingElection) {
     return (
       <div className="student-election-page">
-        <div className="student-election-content">Loading election...</div>
+        <div className="student-election-content">
+          Loading election...
+        </div>
       </div>
     );
   }
@@ -314,6 +318,7 @@ function StudentElection() {
           <p className="success-label">VOTE SUBMITTED SUCCESSFULLY</p>
           <h2>Thank You for Voting!</h2>
           <p className="success-message">{message}</p>
+
           <button
             type="button"
             className="success-dashboard-button"
@@ -351,11 +356,13 @@ function StudentElection() {
           <span className="active-election-badge">
             {activeElection ? "ACTIVE ELECTION" : "ELECTION"}
           </span>
+
           <h2>
             {activeElection?.name ||
               activeElection?.title ||
               "Association Election"}
           </h2>
+
           <p>
             Select one candidate for each of the six positions. All I MCA and
             II MCA students vote in the same election.
@@ -391,7 +398,7 @@ function StudentElection() {
             <div className="position-header">
               <h3>Invalid Student Account</h3>
             </div>
-            <p style={{ padding: 24 }}>
+            <p className="election-empty-message">
               Please log in using a valid I MCA or II MCA student account.
             </p>
           </section>
@@ -400,7 +407,7 @@ function StudentElection() {
             <div className="position-header">
               <h3>No Active Election</h3>
             </div>
-            <p style={{ padding: 24 }}>
+            <p className="election-empty-message">
               An active election with candidates for all six positions could
               not be loaded. Please check the election and candidate records.
             </p>
@@ -417,6 +424,7 @@ function StudentElection() {
                     <div className="position-number">
                       {String(index + 1).padStart(2, "0")}
                     </div>
+
                     <div>
                       <h3>{position.name}</h3>
                       <p>{position.year} Candidates</p>
@@ -424,7 +432,7 @@ function StudentElection() {
                   </div>
 
                   {position.candidates.length === 0 ? (
-                    <p style={{ padding: 24 }}>
+                    <p className="election-empty-message">
                       No candidates are registered for this position in the
                       active election.
                     </p>
@@ -432,6 +440,7 @@ function StudentElection() {
                     <div className="candidate-grid">
                       {position.candidates.map((candidate) => {
                         const candidateId = getCandidateId(candidate);
+
                         const selected =
                           String(selectedCandidates[position.name] || "") ===
                           String(candidateId);
@@ -469,6 +478,7 @@ function StudentElection() {
                                   <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
                                 </svg>
                               </div>
+
                               <span className="selection-indicator">✓</span>
                             </div>
 
@@ -494,6 +504,7 @@ function StudentElection() {
             <section className="vote-footer">
               <div className="vote-instruction">
                 <div className="instruction-icon">i</div>
+
                 <div>
                   <strong>Review your selections</strong>
                   <p>
@@ -528,6 +539,7 @@ function StudentElection() {
             <div className="confirmation-icon">✓</div>
             <p className="confirmation-label">FINAL REVIEW</p>
             <h3 id="confirmation-title">Confirm Your Votes</h3>
+
             <p className="confirmation-description">
               Check all six selections carefully before submitting.
             </p>
