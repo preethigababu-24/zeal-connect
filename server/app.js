@@ -1,5 +1,7 @@
+
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 
@@ -13,7 +15,12 @@ const clubActivityRoutes = require("./routes/clubActivityRoutes");
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use("/uploads", express.static("uploads"));
+
+// Serve uploaded images using an absolute directory path
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
+);
 
 // Routes
 app.use("/api/users", userRoutes);
