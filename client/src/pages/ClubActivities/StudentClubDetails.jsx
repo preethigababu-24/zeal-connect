@@ -15,13 +15,13 @@ import "./StudentClubDetails.css";
 const API_BASE_URL = "https://zeal-connect-api.onrender.com";
 
 const coordinatorImages = {
-  "heena.jpg": heenaImage,
-  "rj-harini.jpg": rjHariniImage,
-  "harithra.jpg": harithraImage,
-  "nivetha.jpg": nivethaImage,
-  "viswa.jpg": viswaImage,
-  "dhivana.jpg": dhivanaImage,
-  "indhu-priya.jpg": indhuPriyaImage,
+  "Coding Club": heenaImage,
+  "Quiz Club": rjHariniImage,
+  "Web Designing": harithraImage,
+  "Dance and Music": nivethaImage,
+  "Fine Arts": viswaImage,
+  "Personality Grooming": dhivanaImage,
+  "Fun Games": indhuPriyaImage,
 };
 
 function StudentClubDetails() {
@@ -63,12 +63,16 @@ function StudentClubDetails() {
       );
 
       if (!activityResponse.ok) {
-        const activityData = await activityResponse.json();
+        let message = "Unable to fetch club activities.";
 
-        throw new Error(
-          activityData.message ||
-            "Unable to fetch club activities."
-        );
+        try {
+          const activityData = await activityResponse.json();
+          message = activityData.message || message;
+        } catch {
+          // Use the default error message if the response is not JSON.
+        }
+
+        throw new Error(message);
       }
 
       const activityData = await activityResponse.json();
@@ -117,10 +121,10 @@ function StudentClubDetails() {
     );
   }
 
-  const coordinatorImage = club?.coordinatorImage
-    ? coordinatorImages[
-        club.coordinatorImage.split("/").pop()
-      ]
+  // Use bundled frontend images instead of depending on
+  // uploaded images stored on the backend server.
+  const coordinatorImage = club
+    ? coordinatorImages[club.name]
     : null;
 
   return (
@@ -137,23 +141,10 @@ function StudentClubDetails() {
       {/* Club Banner */}
       <section className="student-club-banner">
         <div className="student-coordinator-photo">
-          {club?.coordinatorImage?.startsWith("/uploads/") ? (
-            <img
-              src={`${API_BASE_URL}${club.coordinatorImage}`}
-              alt={club.coordinator || club.name}
-              onError={(event) => {
-                if (coordinatorImage) {
-                  event.currentTarget.onerror = null;
-                  event.currentTarget.src = coordinatorImage;
-                } else {
-                  event.currentTarget.style.display = "none";
-                }
-              }}
-            />
-          ) : coordinatorImage ? (
+          {coordinatorImage ? (
             <img
               src={coordinatorImage}
-              alt={club.coordinator || club.name}
+              alt={club?.coordinator || club?.name}
             />
           ) : (
             <div className="student-coordinator-placeholder">
@@ -184,7 +175,7 @@ function StudentClubDetails() {
         </div>
       </section>
 
-      {/* Events and Past Activities */}
+      {/* Upcoming Events and Past Activities */}
       <div className="student-club-content-grid">
         <section className="student-details-section upcoming-section">
           <div className="student-section-heading">
